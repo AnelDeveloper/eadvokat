@@ -13,12 +13,15 @@ use App\Http\Controllers\MatterController;
 use App\Http\Controllers\NoteController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\ReminderController;
+use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SubmissionController;
 use App\Http\Controllers\TodayController;
 use App\Http\Controllers\TrialController;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'Landing')->name('home');
+Route::get('/', [SeoController::class, 'landing'])->name('home');
+Route::get('robots.txt', [SeoController::class, 'robots'])->name('robots');
+Route::get('sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::redirect('cijene', '/#cijene')->name('pricing');
 
 Route::middleware('guest')->group(function () {

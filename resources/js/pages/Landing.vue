@@ -15,8 +15,16 @@ import { landingExample } from '@/data/landingExample';
 import { bs } from '@/i18n/bs';
 import { login, today } from '@/routes';
 
+const props = defineProps<{ siteUrl?: string }>();
+
 const t = bs.landing;
 const page = usePage();
+
+// Absolute addresses for search engines and link previews.
+const site = props.siteUrl ?? '';
+const canonical = `${site}/`;
+const ogImage = `${site}/brand/og-image.png`;
+const fullTitle = `${t.metaTitle} · ${bs.appName}`;
 const signedIn = computed(() => page.props.auth.user !== null);
 
 // The landing page can be exported as a static site (Vercel); then the app
@@ -46,11 +54,27 @@ const h2 =
 
 <template>
     <Head :title="t.metaTitle">
-        <meta name="description" :content="t.metaDescription" />
-        <meta property="og:title" :content="`${bs.appName} · ${t.metaTitle}`" />
-        <meta property="og:description" :content="t.metaDescription" />
+        <meta
+            head-key="description"
+            name="description"
+            :content="t.metaDescription"
+        />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <link rel="canonical" :href="canonical" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="/brand/og-image.png" />
+        <meta property="og:site_name" :content="bs.appName" />
+        <meta property="og:locale" content="bs_BA" />
+        <meta property="og:url" :content="canonical" />
+        <meta property="og:title" :content="fullTitle" />
+        <meta property="og:description" :content="t.metaDescription" />
+        <meta property="og:image" :content="ogImage" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" :content="t.ogImageAlt" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" :content="fullTitle" />
+        <meta name="twitter:description" :content="t.metaDescription" />
+        <meta name="twitter:image" :content="ogImage" />
     </Head>
 
     <div class="min-h-screen bg-app text-[16px] leading-[1.5] text-ink">

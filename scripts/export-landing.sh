@@ -24,7 +24,7 @@ VITE_APP_ORIGIN="$APP_ORIGIN" npm run build:ssr
 
 node bootstrap/ssr/app.js >/dev/null 2>&1 &
 SSR_PID=$!
-APP_URL="http://127.0.0.1:$PORT" INERTIA_SSR_ENABLED=true DEMO_TODAY= \
+APP_URL="http://127.0.0.1:$PORT" SITE_URL="$APP_ORIGIN" INERTIA_SSR_ENABLED=true DEMO_TODAY= \
     php artisan serve --port=$PORT >/dev/null 2>&1 &
 WEB_PID=$!
 
@@ -44,7 +44,10 @@ grep -q 'Od primljene pošte do potvrđenog roka' "$OUT/index.html" || { echo "S
 
 mkdir -p "$OUT/build"
 cp -R public/build/assets "$OUT/build/assets"
-cp public/favicon.ico public/apple-touch-icon.png public/robots.txt "$OUT/"
+cp public/favicon.ico public/apple-touch-icon.png "$OUT/"
+# Canonical links, robots.txt and the sitemap point to the app origin, so the
+# Vercel copy is never indexed as a duplicate.
+curl -sf "http://127.0.0.1:$PORT/robots.txt" > "$OUT/robots.txt"
 cp -R public/brand "$OUT/brand"
 
 cat > "$OUT/vercel.json" <<JSON

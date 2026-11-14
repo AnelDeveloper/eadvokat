@@ -25,6 +25,10 @@ export default defineConfig({
             formVariants: true,
         }),
     ]),
+    // The SSR bundle runs in the production image without node_modules.
+    ssr: {
+        noExternal: true,
+    },
     test: {
         include: ['resources/js/**/*.test.ts'],
         environment: 'node',

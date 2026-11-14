@@ -6,9 +6,11 @@ export const bs = {
     appName: 'Ročište',
 
     landing: {
-        metaTitle: 'Asistent za advokatsku kancelariju',
+        metaTitle: 'Rokovnik i knjiga pošte za advokate',
         metaDescription:
-            'Knjiga pošte, rokovnik, kalendar i nacrt troškovnika za vašu kancelariju. Svaki rok je vezan uz sudsko pismeno iz kojeg je nastao i postaje aktivan tek kada ga advokat potvrdi.',
+            'Digitalni rokovnik, knjiga pošte i kalendar ročišta za advokatske kancelarije u BiH. Svaki rok je vezan uz sudsko pismeno i aktivan tek kad ga advokat potvrdi.',
+        ogImageAlt:
+            'Ročište — rokovnik, knjiga pošte i troškovnik za advokatske kancelarije u BiH',
         nav: {
             flow: 'Tok',
             oversight: 'Nadzor',
