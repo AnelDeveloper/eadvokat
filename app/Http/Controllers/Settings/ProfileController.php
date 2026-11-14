@@ -18,7 +18,23 @@ class ProfileController extends Controller
 
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $request->user()->update($request->validated());
+        $user = $request->user();
+        $user->fill($request->validated());
+        $emailChanged = $user->isDirty('email');
+
+        if ($emailChanged) {
+            // A new address must be confirmed again before the app reopens.
+            $user->email_verified_at = null;
+        }
+
+        $user->save();
+
+        if ($emailChanged) {
+            $user->sendVerificationEmailSafely();
+            Inertia::flash('toast', __('verification.sent', ['email' => $user->email]));
+
+            return to_route('verification.notice');
+        }
 
         Inertia::flash('toast', __('messages.profile_updated'));
 

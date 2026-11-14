@@ -144,9 +144,26 @@ return [
     */
 
     'features' => [
-        // Only login and logout. Registration, password reset and e-mail
-        // verification are disabled: accounts are created by an administrator
-        // and the app sends no e-mail.
+        Features::resetPasswords(),
+        Features::emailVerification(),
+    ],
+
+    /*
+    | Bosnian addresses for the account pages Fortify serves.
+    */
+    // Nested because Fortify reads these with dot notation (fortify.paths.password.request).
+    'paths' => [
+        'password' => [
+            'request' => '/zaboravljena-lozinka',
+            'email' => '/zaboravljena-lozinka',
+            'reset' => '/nova-lozinka/{token}',
+            'update' => '/nova-lozinka',
+        ],
+        'verification' => [
+            'notice' => '/potvrda-emaila',
+            'verify' => '/potvrda-emaila/{id}/{hash}',
+            'send' => '/potvrda-emaila/posalji',
+        ],
     ],
 
 ];

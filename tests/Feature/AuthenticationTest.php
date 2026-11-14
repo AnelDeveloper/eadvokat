@@ -30,7 +30,7 @@ it('logs a user out', function () {
     $this->assertGuest();
 });
 
-it('has no public registration, password reset or e-mail verification', function (string $uri) {
+it('serves account pages only under their Bosnian addresses', function (string $uri) {
     $this->get($uri)->assertNotFound();
 })->with(['/register', '/forgot-password', '/email/verify']);
 

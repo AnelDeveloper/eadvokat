@@ -35,7 +35,7 @@ Route::get('demo/napredak', [DemoController::class, 'progress'])->middleware('au
 
 Route::get('probni-period', TrialController::class)->middleware('auth')->name('trial.expired');
 
-Route::middleware(['auth', 'trial'])->group(function () {
+Route::middleware(['auth', 'verified', 'trial'])->group(function () {
     Route::get('danas', TodayController::class)->name('today');
     Route::get('kalendar', CalendarController::class)->name('calendar');
     Route::post('podsjetnici/{reminder}/provjereno', [ReminderController::class, 'toggle'])->name('reminders.toggle');

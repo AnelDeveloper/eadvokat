@@ -649,6 +649,32 @@ export const bs = {
         noAccount: 'Nemate račun?',
         registerLink: 'Registrujte kancelariju',
         backHome: '‹ Ročište',
+        forgot: 'Zaboravili ste lozinku?',
+    },
+
+    verify: {
+        title: 'Potvrdite e-mail adresu',
+        text: 'Poslali smo link za potvrdu na',
+        hint: 'Otvorite e-mail i kliknite „Potvrdi e-mail adresu“. Ako ga ne vidite, provjerite i folder za neželjenu poštu (spam).',
+        sent: 'Novi link je poslan.',
+        resend: 'Pošalji link ponovo',
+        wrongEmail: 'Pogrešna adresa? Promijenite je',
+        logout: 'Odjava',
+    },
+
+    forgot: {
+        title: 'Zaboravljena lozinka',
+        text: 'Unesite e-mail adresu s kojom se prijavljujete. Poslat ćemo vam link za novu lozinku.',
+        submit: 'Pošalji link',
+        back: '‹ Nazad na prijavu',
+    },
+
+    reset: {
+        title: 'Nova lozinka',
+        text: 'Odaberite novu lozinku za svoj račun.',
+        password: 'Nova lozinka',
+        confirm: 'Ponovite novu lozinku',
+        submit: 'Sačuvaj novu lozinku',
     },
 
     settings: {

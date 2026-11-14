@@ -17,7 +17,10 @@ function registerTrialOffice(): User
         'password_confirmation' => 'tajna-lozinka-123',
     ])->assertRedirect();
 
-    return User::query()->where('email', 'proba@example.test')->firstOrFail();
+    $user = User::query()->where('email', 'proba@example.test')->firstOrFail();
+    $user->markEmailAsVerified();
+
+    return $user;
 }
 
 it('gives a newly registered office ten days of access, today included', function () {
@@ -27,7 +30,7 @@ it('gives a newly registered office ten days of access, today included', functio
     expect($user->office->trial_ends_on->toDateString())->toBe('2026-11-23')
         ->and($user->office->trialDaysLeft())->toBe(10);
 
-    $this->get('/danas')->assertOk()
+    $this->actingAs($user)->get('/danas')->assertOk()
         ->assertInertia(fn ($page) => $page->where('auth.user.trialDaysLeft', 10));
 });
 

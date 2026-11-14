@@ -4,13 +4,13 @@ use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
 it('updates the profile', function () {
-    $user = User::factory()->create();
+    $user = User::factory()->create(['email' => 'lejla@example.test']);
 
     $this->actingAs($user)
         ->patch('/postavke/profil', ['name' => 'Lejla Karić', 'email' => 'lejla@example.test'])
         ->assertRedirect('/postavke');
 
-    expect($user->fresh())->name->toBe('Lejla Karić')->email->toBe('lejla@example.test');
+    expect($user->fresh())->name->toBe('Lejla Karić')->hasVerifiedEmail()->toBeTrue();
 });
 
 it('changes the password only with the current password', function () {

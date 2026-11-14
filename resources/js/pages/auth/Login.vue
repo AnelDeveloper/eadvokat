@@ -47,7 +47,16 @@ function submit(): void {
                 autocomplete="current-password"
                 :error="form.errors.password"
             />
-            <Checkbox v-model="form.remember">{{ bs.auth.remember }}</Checkbox>
+            <div class="flex flex-wrap items-center justify-between gap-x-4">
+                <Checkbox v-model="form.remember">{{
+                    bs.auth.remember
+                }}</Checkbox>
+                <Link
+                    href="/zaboravljena-lozinka"
+                    class="inline-flex min-h-11 items-center text-[14px] font-medium text-ink underline"
+                    >{{ bs.auth.forgot }}</Link
+                >
+            </div>
             <Button type="submit" block :disabled="form.processing">{{
                 bs.auth.submit
             }}</Button>

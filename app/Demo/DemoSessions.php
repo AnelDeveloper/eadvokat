@@ -86,13 +86,14 @@ final class DemoSessions
                 'expires_at' => CarbonImmutable::now()->addHours(self::LIFETIME_HOURS),
             ]);
 
-            $user = User::query()->create([
+            $user = User::query()->forceCreate([
                 'office_id' => $office->id,
                 'title' => 'adv.',
                 'name' => 'Lejla Karić',
                 'email' => 'demo-'.Str::uuid().'@demo.rokovnik.test',
                 // Nobody can sign in with this; the visitor is logged in directly.
                 'password' => Str::random(64),
+                'email_verified_at' => now(),
             ]);
 
             $this->scenario->seed($office, $user);

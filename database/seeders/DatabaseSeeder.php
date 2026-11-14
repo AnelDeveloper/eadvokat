@@ -20,12 +20,13 @@ class DatabaseSeeder extends Seeder
             'is_demo' => true,
         ]);
 
-        $lawyer = User::query()->create([
+        $lawyer = User::query()->forceCreate([
             'office_id' => $office->id,
             'title' => 'adv.',
             'name' => 'Lejla Karić',
             'email' => 'lejla.karic@rokovnik.test',
             'password' => 'demo-lozinka',
+            'email_verified_at' => now(),
         ]);
 
         (new DemoScenario)->seed($office, $lawyer);

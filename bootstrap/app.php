@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureEmailIsVerified;
 use App\Http\Middleware\EnsureTrialActive;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\SecurityHeaders;
@@ -29,7 +30,10 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->append(SecurityHeaders::class);
 
-        $middleware->alias(['trial' => EnsureTrialActive::class]);
+        $middleware->alias([
+            'trial' => EnsureTrialActive::class,
+            'verified' => EnsureEmailIsVerified::class,
+        ]);
 
         $middleware->web(append: [
             HandleInertiaRequests::class,

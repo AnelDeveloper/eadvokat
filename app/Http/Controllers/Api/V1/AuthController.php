@@ -48,6 +48,24 @@ class AuthController extends Controller
         ]);
     }
 
+    /**
+     * Sends a new verification link to the signed-in user's address.
+     */
+    public function resendVerification(): JsonResponse
+    {
+        $user = $this->user();
+
+        if ($user->hasVerifiedEmail()) {
+            return response()->json(['message' => __('verification.already')]);
+        }
+
+        if (! $user->sendVerificationEmailSafely()) {
+            return response()->json(['message' => __('verification.send_failed')], 503);
+        }
+
+        return response()->json(['message' => __('verification.sent', ['email' => $user->email])]);
+    }
+
     public function show(): JsonResponse
     {
         return response()->json(['user' => $this->userPayload($this->user())]);
@@ -74,6 +92,7 @@ class AuthController extends Controller
             'name' => $user->name,
             'displayName' => $user->displayName(),
             'email' => $user->email,
+            'emailVerified' => $user->hasVerifiedEmail(),
             'isDemo' => (bool) $user->office->is_demo,
         ];
     }

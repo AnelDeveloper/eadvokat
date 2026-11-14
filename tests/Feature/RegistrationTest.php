@@ -21,6 +21,9 @@ function registerOffice(array $overrides = []): void
         'password_confirmation' => 'sigurna-lozinka-2026',
         ...$overrides,
     ]);
+
+    // As if the user had clicked the link in the verification e-mail.
+    auth()->user()?->markEmailAsVerified();
 }
 
 function newMatter(array $overrides = []): array
