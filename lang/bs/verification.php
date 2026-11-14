@@ -5,6 +5,7 @@ return [
     'verified' => 'E-mail adresa je potvrđena. Dobro došli u Ročište.',
     'already' => 'E-mail adresa je već potvrđena.',
     'sent' => 'Link za potvrdu je poslan na :email.',
+    'demo_locked' => 'U demo kancelariji e-mail adresa se ne može mijenjati.',
     'send_failed' => 'E-mail trenutno nije moguće poslati. Pokušajte ponovo za nekoliko minuta.',
 
     'mail_subject' => 'Potvrdite e-mail adresu · Ročište',

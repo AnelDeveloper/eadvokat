@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Settings\PasswordUpdateRequest;
 use App\Http\Requests\Settings\ProfileUpdateRequest;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -21,6 +22,11 @@ class ProfileController extends Controller
         $user = $request->user();
         $user->fill($request->validated());
         $emailChanged = $user->isDirty('email');
+
+        // Demo accounts are public: they must not be able to mail arbitrary addresses.
+        if ($emailChanged && $user->office->is_demo) {
+            throw ValidationException::withMessages(['email' => __('verification.demo_locked')]);
+        }
 
         if ($emailChanged) {
             // A new address must be confirmed again before the app reopens.

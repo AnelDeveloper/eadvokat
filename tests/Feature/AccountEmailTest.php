@@ -160,3 +160,38 @@ it('renders the account e-mails in Bosnian', function () {
         ->not->toContain('Hello')
         ->not->toContain('Regards');
 });
+
+it('signs the user out everywhere after a password reset', function () {
+    Notification::fake();
+    $user = User::factory()->create(['email' => 'postoji@example.test']);
+    $user->createToken('telefon');
+    $this->post('/zaboravljena-lozinka', ['email' => 'postoji@example.test']);
+
+    $token = null;
+    Notification::assertSentTo($user, ResetPassword::class, function (ResetPassword $n) use (&$token) {
+        $token = $n->token;
+
+        return true;
+    });
+
+    $this->post('/nova-lozinka', [
+        'token' => $token,
+        'email' => 'postoji@example.test',
+        'password' => 'potpuno-nova-123',
+        'password_confirmation' => 'potpuno-nova-123',
+    ]);
+
+    expect($user->tokens()->count())->toBe(0);
+});
+
+it('does not let a demo account change its e-mail address', function () {
+    Notification::fake();
+    $user = User::factory()->create();
+    $user->office->update(['is_demo' => true]);
+
+    $this->actingAs($user)
+        ->patch('/postavke/profil', ['name' => $user->name, 'email' => 'zrtva@example.test'])
+        ->assertSessionHasErrors('email');
+
+    Notification::assertNothingSent();
+});

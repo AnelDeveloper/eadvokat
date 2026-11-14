@@ -4,6 +4,7 @@ namespace App\Actions\Fortify;
 
 use App\Concerns\PasswordValidationRules;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Laravel\Fortify\Contracts\ResetsUserPasswords;
 
@@ -23,5 +24,10 @@ class ResetUserPassword implements ResetsUserPasswords
             'password' => $input['password'],
             'email_verified_at' => $user->email_verified_at ?? now(),
         ])->save();
+
+        // Whoever had the old password (or registered the address first) is
+        // signed out everywhere: mobile tokens and other browser sessions.
+        $user->tokens()->delete();
+        DB::table('sessions')->where('user_id', $user->id)->delete();
     }
 }
