@@ -17,7 +17,7 @@ class EnsureEmailIsVerified
     {
         $user = $request->user();
 
-        if ($user instanceof MustVerifyEmail && ! $user->hasVerifiedEmail()) {
+        if (config('rokovnik.require_email_verification') && $user instanceof MustVerifyEmail && ! $user->hasVerifiedEmail()) {
             if ($request->is('api/*') || $request->expectsJson()) {
                 return response()->json(['message' => __('verification.required'), 'code' => 'email_unverified'], 403);
             }

@@ -195,3 +195,19 @@ it('does not let a demo account change its e-mail address', function () {
 
     Notification::assertNothingSent();
 });
+
+it('opens the app right after sign-up while e-mail verification is switched off', function () {
+    Notification::fake();
+    config(['rokovnik.require_email_verification' => false]);
+
+    $this->post('/registracija', [
+        'office_name' => 'Kancelarija Nova',
+        'title' => 'adv.',
+        'name' => 'Nova Advokatica',
+        'email' => 'nova@example.test',
+        'password' => 'tajna-lozinka-123',
+        'password_confirmation' => 'tajna-lozinka-123',
+    ])->assertRedirect('/predmeti/novi');
+
+    $this->get('/danas')->assertOk();
+});

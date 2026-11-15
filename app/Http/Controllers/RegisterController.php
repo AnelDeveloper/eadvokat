@@ -23,6 +23,12 @@ class RegisterController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
+        if (! config('rokovnik.require_email_verification')) {
+            Inertia::flash('toast', __('messages.registered', ['office' => $user->office->name]));
+
+            return to_route('matters.create');
+        }
+
         return to_route('verification.notice');
     }
 }
