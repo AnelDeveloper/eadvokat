@@ -17,13 +17,29 @@ defineProps<{ matter: Header; upcoming: AgendaRow[]; recorded: AgendaRow[] }>();
     <div class="px-4.5 pt-1.5 pb-5 lg:px-8">
         <div class="flex items-center justify-between gap-3 pt-2">
             <SectionLabel>{{ bs.matters.upcoming }}</SectionLabel>
-            <Button
-                :href="`/predmeti/${matter.id}/rokovi/novi`"
-                variant="subtle"
-                size="sm"
-                weight="medium"
-                >{{ bs.matters.addDeadline }}</Button
-            >
+            <div class="flex flex-wrap justify-end gap-1.5">
+                <Button
+                    :href="`/predmeti/${matter.id}/rocista/novo`"
+                    variant="subtle"
+                    size="sm"
+                    weight="medium"
+                    >{{ bs.matters.addHearing }}</Button
+                >
+                <Button
+                    :href="`/predmeti/${matter.id}/rokovi/novi`"
+                    variant="subtle"
+                    size="sm"
+                    weight="medium"
+                    >{{ bs.matters.addDeadline }}</Button
+                >
+                <Button
+                    :href="`/podsjetnici/novi?predmet=${matter.id}`"
+                    variant="subtle"
+                    size="sm"
+                    weight="medium"
+                    >+ {{ bs.matters.addReminder }}</Button
+                >
+            </div>
         </div>
         <div class="h-2" />
         <TimelineRow v-for="row in upcoming" :key="row.id" :row="row" />

@@ -104,7 +104,12 @@ it('confirms all three, records the room correction and suggests a cost item', f
         ->and($event->starts_at->setTimezone('Europe/Sarajevo')->format('Y-m-d H:i'))->toBe('2026-12-14 10:00')
         ->and($deadline->status)->toBe(DeadlineStatus::Confirmed)
         ->and($deadline->source_document_id)->toBe($recording->id)
-        ->and($deadline->reminders()->count())->toBe(2);
+        ->and($deadline->reminders()->count())->toBe(3);
+
+    // The confirmed next hearing gets its default reminders (7, 3 and 1 day before).
+    expect(Reminder::query()->where('source_type', $event->getMorphClass())->where('source_id', $event->id)
+        ->orderBy('remind_on')->pluck('remind_on')->map->toDateString()->all())
+        ->toBe(['2026-12-07', '2026-12-11', '2026-12-13']);
 
     $cost = CostItem::query()->latest('id')->firstOrFail();
     expect($cost->title)->toBe('Zastupanje na ročištu (odgođeno)')

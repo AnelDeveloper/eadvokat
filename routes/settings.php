@@ -9,6 +9,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('postavke/profil', [ProfileController::class, 'update'])
         ->middleware('throttle:6,1')
         ->name('settings.profile.update');
+    Route::patch('postavke/obavjestenja', [ProfileController::class, 'updateNotifications'])->name('settings.notifications.update');
     Route::put('postavke/lozinka', [ProfileController::class, 'updatePassword'])
         ->middleware('throttle:6,1')
         ->name('settings.password.update');

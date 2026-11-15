@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\ActionController;
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\ReminderController;
 use App\Http\Controllers\Api\V1\ScreenController;
 use Illuminate\Support\Facades\Route;
 
@@ -44,6 +45,11 @@ Route::prefix('v1')->group(function () {
         Route::post('mail/capture', [ActionController::class, 'capture']);
         Route::post('mail/review/{document}', [ActionController::class, 'saveMail']);
         Route::post('deadlines/{deadline}/confirm', [ActionController::class, 'confirmDeadline']);
+        Route::get('reminders', [ReminderController::class, 'index']);
+        Route::get('reminders/create', [ReminderController::class, 'create']);
+        Route::post('reminders', [ReminderController::class, 'store']);
+        Route::delete('reminders/{reminder}', [ReminderController::class, 'destroy']);
+        Route::post('matters/{matter}/hearings', [ReminderController::class, 'storeHearing']);
         Route::post('reminders/{reminder}/toggle', [ActionController::class, 'toggleReminder']);
         Route::post('dictation', [ActionController::class, 'dictate']);
         Route::post('dictation/{document}/save', [ActionController::class, 'saveDictation']);

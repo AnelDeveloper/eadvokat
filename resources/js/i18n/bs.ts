@@ -225,6 +225,8 @@ export const bs = {
     },
 
     today: {
+        addReminder: 'Novi podsjetnik',
+        allReminders: 'Svi podsjetnici ›',
         title: 'Danas',
         briefing: 'Jutarnji pregled',
         groups: {
@@ -269,6 +271,8 @@ export const bs = {
         emptyList:
             'Još nema predmeta. Otvorite prvi predmet da biste mogli evidentirati poštu i rokove.',
         addDeadline: 'Dodaj rok',
+        addHearing: 'Zakaži ročište',
+        addReminder: 'Podsjetnik',
     },
 
     register: {
@@ -422,6 +426,7 @@ export const bs = {
         reminders: 'Podsjetnici',
         remind3: (date: string) => `3 dana prije · ${date}`,
         remind1: (date: string) => `1 dan prije · ${date}`,
+        remind0: (date: string) => `Na dan isteka · ${date}`,
         confirm: (date: string) => `Potvrdi rok ${date}`,
         needsChecks: (n: number) => `Označite sve tri provjere (${n}/3)`,
         needsChecksToast:
@@ -623,6 +628,7 @@ export const bs = {
         today: 'Danas',
         matters: 'Predmeti',
         calendar: 'Kalendar',
+        reminders: 'Podsjetnici',
         mail: 'Pošta',
     },
 
@@ -650,6 +656,54 @@ export const bs = {
         registerLink: 'Registrujte kancelariju',
         backHome: '‹ Ročište',
         forgot: 'Zaboravili ste lozinku?',
+    },
+
+    newHearing: {
+        title: 'Zakaži ročište',
+        date: 'Datum ročišta',
+        time: 'Vrijeme',
+        location: 'Sudnica',
+        locationPlaceholder: 'npr. Sudnica 12',
+        venue: 'Sud',
+        description: 'Napomena',
+        descriptionPlaceholder: 'npr. glavna rasprava, saslušanje svjedoka',
+        reminders: 'Podsjetnici',
+        remindBefore: (days: number, date: string | null) =>
+            `${days === 1 ? '1 dan' : `${days} dana`} prije${date ? ` · ${date}` : ''}`,
+        remindersNote:
+            'Podsjetnici se javljaju na ekranu Danas i u jutarnjem e-mailu.',
+        submit: 'Zakaži ročište',
+    },
+
+    newReminder: {
+        title: 'Novi podsjetnik',
+        back: 'Nazad',
+        intro: 'Podsjetnik za sebe: uz predmet ili opći (npr. nazvati klijenta, platiti članarinu).',
+        text: 'Na šta da vas podsjetimo?',
+        textPlaceholder: 'npr. Nazvati klijenta zbog punomoći',
+        date: 'Datum',
+        time: 'Vrijeme (opcionalno)',
+        tomorrow: 'Sutra',
+        inThreeDays: 'Za 3 dana',
+        inWeek: 'Za sedmicu',
+        matter: 'Predmet (opcionalno)',
+        noMatter: 'Bez predmeta (opći podsjetnik)',
+        detail: 'Napomena (opcionalno)',
+        emailNote:
+            'Podsjetnik se javlja na ekranu Danas i u jutarnjem e-mailu tog dana.',
+        submit: 'Sačuvaj podsjetnik',
+    },
+
+    remindersPage: {
+        title: 'Podsjetnici',
+        intro: 'Svi podsjetnici od danas nadalje: vaši, za rokove i za ročišta. Svako jutro u 7:00 stižu i na e-mail.',
+        add: 'Novi podsjetnik',
+        today: 'Danas',
+        empty: 'Nema zakazanih podsjetnika. Dodajte svoj ili zakažite ročište u predmetu.',
+        check: 'Označi kao provjereno',
+        automatic: 'Postavljeno uz rok ili ročište',
+        delete: 'Obriši podsjetnik',
+        confirmDelete: (text: string) => `Obrisati podsjetnik „${text}“?`,
     },
 
     verify: {
@@ -688,6 +742,10 @@ export const bs = {
         name: 'Ime i prezime',
         email: 'E-mail',
         saveProfile: 'Sačuvaj podatke',
+        digest: 'Jutarnji e-mail',
+        digestHelp:
+            'Svako jutro u 7:00: današnja ročišta, rokovi koji ističu i podsjetnici. Ne šalje se kad taj dan nema ničega.',
+        digestLabel: (email: string) => `Šalji pregled na ${email}`,
         password: 'Promjena lozinke',
         passwordHelp:
             'Za promjenu je potrebna trenutna lozinka. Nakon promjene ostajete prijavljeni na ovom uređaju.',

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Settings\PasswordUpdateRequest;
 use App\Http\Requests\Settings\ProfileUpdateRequest;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -43,6 +44,16 @@ class ProfileController extends Controller
         }
 
         Inertia::flash('toast', __('messages.profile_updated'));
+
+        return to_route('settings.edit');
+    }
+
+    public function updateNotifications(Request $request): RedirectResponse
+    {
+        $data = $request->validate(['daily_digest' => ['required', 'boolean']]);
+        $request->user()->forceFill(['daily_digest' => (bool) $data['daily_digest']])->save();
+
+        Inertia::flash('toast', __($data['daily_digest'] ? 'reminders.digest_on' : 'reminders.digest_off'));
 
         return to_route('settings.edit');
     }

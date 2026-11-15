@@ -93,7 +93,8 @@ it('runs capture → review → proposal → confirmation over the API', functio
         ->assertJsonPath('next', "/predmeti/{$matter->id}");
 
     expect($deadline->fresh()->status)->toBe(DeadlineStatus::Confirmed)
-        ->and($deadline->reminders()->count())->toBe(2);
+        // 3 days, 1 day and the last day (older builds do not send remind_due_day).
+        ->and($deadline->reminders()->count())->toBe(3);
 });
 
 it('records a dictated hearing note over the API', function () {

@@ -33,6 +33,7 @@ class HandleInertiaRequests extends Middleware
                     'email' => $user->email,
                     'office' => $user->office->name,
                     'trialDaysLeft' => $user->office->trialDaysLeft(),
+                    'dailyDigest' => (bool) $user->daily_digest,
                 ] : null,
             ],
         ];

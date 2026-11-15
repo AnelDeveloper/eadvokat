@@ -8,12 +8,14 @@ export type IconName =
     | 'matters'
     | 'calendar'
     | 'mail'
+    | 'bell'
     | 'settings'
     | 'upload'
     | 'camera'
     | 'mic'
     | 'send'
     | 'plus'
+    | 'trash'
     | 'logout'
     | 'chevron-right';
 
@@ -70,6 +72,15 @@ const paths: Record<IconName, string[]> = {
     ],
     send: ['M20.5 3.5L10 14', 'M20.5 3.5l-6.5 17l-4-6.5l-6.5-4z'],
     plus: ['M12 5v14', 'M5 12h14'],
+    bell: [
+        'M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z',
+        'M10 20.5a2 2 0 0 0 4 0',
+    ],
+    trash: [
+        'M4.5 7h15',
+        'M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2',
+        'M6.5 7l1 12.5a1.5 1.5 0 0 0 1.5 1.5h6a1.5 1.5 0 0 0 1.5-1.5l1-12.5',
+    ],
     logout: [
         'M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14',
         'M10 16l-4-4l4-4',

@@ -18,6 +18,13 @@ const password = useForm({
     password_confirmation: '',
 });
 
+const digest = useForm({ daily_digest: user.value.dailyDigest });
+
+function toggleDigest(): void {
+    digest.daily_digest = !digest.daily_digest;
+    digest.patch('/postavke/obavjestenja', { preserveScroll: true });
+}
+
 const passwordFilled = computed(
     () =>
         password.current_password !== '' &&
@@ -116,6 +123,46 @@ const card = 'rounded-card border border-line bg-white shadow-card';
                         >
                     </div>
                 </form>
+            </section>
+
+            <!-- Morning e-mail -->
+            <section :class="section" aria-labelledby="s-digest">
+                <div>
+                    <h2 id="s-digest" class="m-0 text-[17px] font-semibold">
+                        {{ bs.settings.digest }}
+                    </h2>
+                    <p class="mt-1 mb-0 text-[14px] leading-[1.45] text-muted">
+                        {{ bs.settings.digestHelp }}
+                    </p>
+                </div>
+                <div :class="card" class="px-4 py-3 sm:px-5">
+                    <button
+                        type="button"
+                        role="switch"
+                        :aria-checked="digest.daily_digest"
+                        class="flex min-h-11 w-full items-center justify-between gap-4 text-left text-[15px] font-medium text-ink"
+                        :disabled="digest.processing"
+                        @click="toggleDigest"
+                    >
+                        <span>{{ bs.settings.digestLabel(user.email) }}</span>
+                        <span
+                            class="relative h-7 w-12 flex-none rounded-full transition-colors"
+                            :class="
+                                digest.daily_digest
+                                    ? 'bg-accent'
+                                    : 'bg-line-strong'
+                            "
+                            aria-hidden="true"
+                            ><span
+                                class="absolute top-0.5 size-6 rounded-full bg-white shadow transition-all"
+                                :class="
+                                    digest.daily_digest
+                                        ? 'left-[22px]'
+                                        : 'left-0.5'
+                                "
+                        /></span>
+                    </button>
+                </div>
             </section>
 
             <!-- Password -->

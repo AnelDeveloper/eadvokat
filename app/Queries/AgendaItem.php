@@ -24,7 +24,7 @@ final readonly class AgendaItem
     public function __construct(
         public string $key,
         public string $kind,
-        public int $matterId,
+        public ?int $matterId,
         public CarbonImmutable $date,
         public ?string $time,
         public string $type,

@@ -23,7 +23,7 @@ use Illuminate\Validation\ValidationException;
 final class ConfirmDeadline
 {
     /**
-     * @param  array{jurisdiction: Jurisdiction, start_date: string, due_date: string, rule_ack: bool, start_ack: bool, due_ack: bool, remind_3_days: bool, remind_1_day: bool}  $input
+     * @param  array{jurisdiction: Jurisdiction, start_date: string, due_date: string, rule_ack: bool, start_ack: bool, due_ack: bool, remind_3_days: bool, remind_1_day: bool, remind_due_day: bool}  $input
      */
     public function handle(User $user, Deadline $deadline, array $input): Deadline
     {
@@ -48,6 +48,7 @@ final class ConfirmDeadline
                 'due_date' => $deadline->due_date->toDateString(),
                 'remind_3_days' => $deadline->remind_3_days,
                 'remind_1_day' => $deadline->remind_1_day,
+                'remind_due_day' => $deadline->remind_due_day,
             ];
             $wasConfirmed = $deadline->status === DeadlineStatus::Confirmed;
             $oldJurisdiction = $deadline->jurisdiction;
@@ -59,6 +60,7 @@ final class ConfirmDeadline
                 'due_date_manually_changed' => $manual,
                 'remind_3_days' => $input['remind_3_days'],
                 'remind_1_day' => $input['remind_1_day'],
+                'remind_due_day' => $input['remind_due_day'],
                 'rule_ack' => true,
                 'start_ack' => true,
                 'due_ack' => true,
@@ -103,6 +105,7 @@ final class ConfirmDeadline
                 'due_date_manually_changed' => $manual,
                 'remind_3_days' => $deadline->remind_3_days,
                 'remind_1_day' => $deadline->remind_1_day,
+                'remind_due_day' => $deadline->remind_due_day,
             ]);
 
             return $deadline;
@@ -110,13 +113,13 @@ final class ConfirmDeadline
     }
 
     /**
-     * Reminders 3 days and 1 day before, each optional. Re-confirming with a
+     * Reminders 3 days and 1 day before and on the last day, each optional. Re-confirming with a
      * new date replaces the earlier ones.
      */
     private function regenerateReminders(User $user, Deadline $deadline): void
     {
         $deadline->reminders()
-            ->whereIn('kind', [ReminderKind::DeadlineThreeDays, ReminderKind::DeadlineOneDay])
+            ->whereIn('kind', ReminderKind::forDeadlines())
             ->delete();
 
         $due = CarbonImmutable::parse($deadline->due_date->toDateString());
@@ -140,6 +143,10 @@ final class ConfirmDeadline
 
         if ($deadline->remind_1_day) {
             $create(ReminderKind::DeadlineOneDay, 1, __('deadlines.reminder_1', ['title' => $subject]));
+        }
+
+        if ($deadline->remind_due_day) {
+            $create(ReminderKind::DeadlineDueDay, 0, __('deadlines.reminder_0', ['title' => $subject]));
         }
     }
 }

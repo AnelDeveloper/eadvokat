@@ -21,6 +21,8 @@ use Throwable;
  * @property string $name
  * @property string $email
  * @property Carbon|null $email_verified_at
+ * @property bool $daily_digest
+ * @property Carbon|null $digest_sent_on
  * @property string $password
  * @property string|null $remember_token
  * @property Carbon|null $created_at
@@ -41,6 +43,8 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return [
             'email_verified_at' => 'datetime',
+            'daily_digest' => 'boolean',
+            'digest_sent_on' => 'date',
             'password' => 'hashed',
         ];
     }

@@ -28,7 +28,8 @@ final class MatterScreens
                 && ($i->kind === AgendaItem::KIND_DEADLINE || $i->eventType === EventType::Hearing->value)
                 && $i->status->value !== 'proposed')
             ->sortBy(fn (AgendaItem $i) => $i->sortKey())
-            ->groupBy(fn (AgendaItem $i) => $i->matterId)
+            // Events and deadlines always belong to a matter.
+            ->groupBy(fn (AgendaItem $i): int => (int) $i->matterId)
             ->map(fn (Collection $group) => $group->first());
 
         $matters = Matter::query()->with('costSheet.items')->orderBy('title')->get()

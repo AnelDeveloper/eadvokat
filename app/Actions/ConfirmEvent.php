@@ -14,10 +14,12 @@ use Illuminate\Validation\ValidationException;
 
 /**
  * Confirms a proposed calendar event. An uncertain value (e.g. the courtroom)
- * must be resolved first.
+ * must be resolved first. A confirmed hearing gets its default reminders.
  */
 final class ConfirmEvent
 {
+    public function __construct(private readonly ScheduleHearingReminders $reminders) {}
+
     /**
      * @param  array{date: string, time: string, location: string|null}  $input
      */
@@ -44,6 +46,8 @@ final class ConfirmEvent
                 'date' => Format::date($startsAt),
                 'time' => $startsAt->format('H:i'),
             ]), $event, $old, ['starts_at' => $startsAt->toDateTimeString(), 'location' => $event->location, 'status' => 'confirmed']);
+
+            $this->reminders->handle($event, $user);
 
             return $event;
         });

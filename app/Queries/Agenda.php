@@ -183,7 +183,7 @@ final class Agenda
             kind: AgendaItem::KIND_REMINDER,
             matterId: $reminder->matter_id,
             date: $date,
-            time: null,
+            time: $reminder->remind_at !== null ? substr($reminder->remind_at, 0, 5) : null,
             type: __('agenda.type.reminder'),
             title: $reminder->text,
             sub: $isToday
@@ -191,7 +191,9 @@ final class Agenda
                 : ($reminder->detail ?? ''),
             status: $checked ? DisplayStatus::Recorded : DisplayStatus::Confirmed,
             onCalendar: true,
-            href: $this->route('matters.show', $reminder->matter_id),
+            href: $reminder->matter_id !== null
+                ? $this->route('matters.show', $reminder->matter_id)
+                : (Route::has('reminders.index') ? route('reminders.index', [], false) : null),
             toggleUrl: $isToday ? $this->route('reminders.toggle', $reminder->id) : null,
         );
     }

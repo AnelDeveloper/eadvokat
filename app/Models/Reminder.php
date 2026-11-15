@@ -11,18 +11,21 @@ use Illuminate\Support\Carbon;
 
 /**
  * Reminders exist only for confirmed things; proposals never create them.
+ * The lawyer's own (manual) reminders may stand outside any matter.
  *
  * @property int $id
  * @property int $office_id
- * @property int $matter_id
+ * @property int|null $matter_id
  * @property Carbon $remind_on
+ * @property string|null $remind_at
  * @property string $text
  * @property string|null $detail
  * @property ReminderKind $kind
  * @property string|null $source_type
  * @property int|null $source_id
  * @property Carbon|null $checked_at
- * @property-read Matter $matter
+ * @property int|null $created_by
+ * @property-read Matter|null $matter
  */
 class Reminder extends Model
 {

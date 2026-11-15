@@ -13,6 +13,7 @@ const sections = [
     { key: 'today', label: bs.tabs.today, href: '/danas' },
     { key: 'matters', label: bs.tabs.matters, href: '/predmeti' },
     { key: 'calendar', label: bs.tabs.calendar, href: '/kalendar' },
+    { key: 'reminders', label: bs.tabs.reminders, href: '/podsjetnici' },
     { key: 'mail', label: bs.tabs.mail, href: '/posta' },
 ] as const;
 

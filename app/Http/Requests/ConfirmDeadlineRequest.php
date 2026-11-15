@@ -25,6 +25,8 @@ class ConfirmDeadlineRequest extends FormRequest
             'due_ack' => ['accepted'],
             'remind_3_days' => ['required', 'boolean'],
             'remind_1_day' => ['required', 'boolean'],
+            // Optional so older mobile builds keep working; on by default.
+            'remind_due_day' => ['sometimes', 'boolean'],
         ];
     }
 
@@ -53,7 +55,7 @@ class ConfirmDeadlineRequest extends FormRequest
     }
 
     /**
-     * @return array{jurisdiction: Jurisdiction, start_date: string, due_date: string, rule_ack: bool, start_ack: bool, due_ack: bool, remind_3_days: bool, remind_1_day: bool}
+     * @return array{jurisdiction: Jurisdiction, start_date: string, due_date: string, rule_ack: bool, start_ack: bool, due_ack: bool, remind_3_days: bool, remind_1_day: bool, remind_due_day: bool}
      */
     public function payload(): array
     {
@@ -66,6 +68,7 @@ class ConfirmDeadlineRequest extends FormRequest
             'due_ack' => $this->boolean('due_ack'),
             'remind_3_days' => $this->boolean('remind_3_days'),
             'remind_1_day' => $this->boolean('remind_1_day'),
+            'remind_due_day' => $this->has('remind_due_day') ? $this->boolean('remind_due_day') : true,
         ];
     }
 }

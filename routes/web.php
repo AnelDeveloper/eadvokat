@@ -8,6 +8,7 @@ use App\Http\Controllers\DemoController;
 use App\Http\Controllers\DictationController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\HearingController;
 use App\Http\Controllers\MailController;
 use App\Http\Controllers\MatterController;
 use App\Http\Controllers\NoteController;
@@ -38,6 +39,10 @@ Route::get('probni-period', TrialController::class)->middleware('auth')->name('t
 Route::middleware(['auth', 'verified', 'trial'])->group(function () {
     Route::get('danas', TodayController::class)->name('today');
     Route::get('kalendar', CalendarController::class)->name('calendar');
+    Route::get('podsjetnici', [ReminderController::class, 'index'])->name('reminders.index');
+    Route::get('podsjetnici/novi', [ReminderController::class, 'create'])->name('reminders.create');
+    Route::post('podsjetnici', [ReminderController::class, 'store'])->name('reminders.store');
+    Route::delete('podsjetnici/{reminder}', [ReminderController::class, 'destroy'])->name('reminders.destroy');
     Route::post('podsjetnici/{reminder}/provjereno', [ReminderController::class, 'toggle'])->name('reminders.toggle');
 
     Route::get('rokovi/{deadline}/prijedlog', [DeadlineController::class, 'review'])->name('deadlines.review');
@@ -55,6 +60,8 @@ Route::middleware(['auth', 'verified', 'trial'])->group(function () {
     Route::get('predmeti', [MatterController::class, 'index'])->name('matters.index');
     Route::get('predmeti/novi', [MatterController::class, 'create'])->name('matters.create');
     Route::post('predmeti', [MatterController::class, 'store'])->name('matters.store');
+    Route::get('predmeti/{matter}/rocista/novo', [HearingController::class, 'create'])->name('hearings.create');
+    Route::post('predmeti/{matter}/rocista', [HearingController::class, 'store'])->name('hearings.store');
     Route::get('predmeti/{matter}/rokovi/novi', [DeadlineController::class, 'create'])->name('deadlines.create');
     Route::post('predmeti/{matter}/rokovi', [DeadlineController::class, 'store'])->name('deadlines.store');
     Route::get('predmeti/{matter}', [MatterController::class, 'show'])->name('matters.show');

@@ -26,4 +26,7 @@ return [
     'cost_sheet_approved' => 'Nacrt troškovnika odobrio advokat. Nadležnost: :jurisdiction; izvor tarife: :source.',
     'matter_created' => 'Predmet :case otvoren.',
     'deadline_entered' => 'Rok :date unesen ručno kao prijedlog. Nije aktivan dok ga advokat ne potvrdi.',
+    'hearing_scheduled' => 'Ročište :date u :time zakazao advokat.',
+    'reminder_created' => 'Podsjetnik za :date: „:text“.',
+    'reminder_deleted' => 'Podsjetnik za :date obrisan: „:text“.',
 ];

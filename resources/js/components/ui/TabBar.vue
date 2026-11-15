@@ -5,7 +5,7 @@ import type { IconName } from '@/components/ui/Icon.vue';
 import { bs } from '@/i18n/bs';
 
 export type TabItem = {
-    key: 'today' | 'matters' | 'calendar' | 'mail' | 'settings';
+    key: 'today' | 'matters' | 'calendar' | 'reminders' | 'mail' | 'settings';
     label: string;
     href: string;
     active: boolean;
@@ -40,6 +40,12 @@ const tone: Record<
         bg: 'bg-nav-calendar-bg',
         solid: 'bg-nav-calendar',
     },
+    reminders: {
+        icon: 'bell',
+        text: 'text-nav-reminders',
+        bg: 'bg-nav-reminders-bg',
+        solid: 'bg-nav-reminders',
+    },
     mail: {
         icon: 'mail',
         text: 'text-nav-mail',
@@ -61,7 +67,14 @@ const tone: Record<
         :class="
             vertical
                 ? 'flex flex-col gap-1 px-3'
-                : 'grid h-17 flex-none grid-cols-4 border-t border-line-strong bg-white pt-1.5 pb-2'
+                : 'grid h-17 flex-none border-t border-line-strong bg-white pt-1.5 pb-2'
+        "
+        :style="
+            vertical
+                ? undefined
+                : {
+                      gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))`,
+                  }
         "
     >
         <component

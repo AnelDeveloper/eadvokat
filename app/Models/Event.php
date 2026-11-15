@@ -27,6 +27,9 @@ use Illuminate\Support\Carbon;
  * @property ItemStatus $status
  * @property int|null $confirmed_by
  * @property Carbon|null $confirmed_at
+ * @property bool $remind_7_days
+ * @property bool $remind_3_days
+ * @property bool $remind_1_day
  * @property-read Matter $matter
  */
 class Event extends Model
@@ -34,6 +37,13 @@ class Event extends Model
     use BelongsToOffice;
 
     protected $guarded = [];
+
+    /** Default hearing reminders, as in the database (7, 3 and 1 day before). */
+    protected $attributes = [
+        'remind_7_days' => true,
+        'remind_3_days' => true,
+        'remind_1_day' => true,
+    ];
 
     /**
      * @return array<string, string>
@@ -46,6 +56,9 @@ class Event extends Model
             'starts_at' => 'datetime',
             'uncertain' => 'array',
             'confirmed_at' => 'datetime',
+            'remind_7_days' => 'boolean',
+            'remind_3_days' => 'boolean',
+            'remind_1_day' => 'boolean',
         ];
     }
 

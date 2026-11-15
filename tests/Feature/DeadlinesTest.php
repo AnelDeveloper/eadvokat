@@ -74,6 +74,7 @@ it('confirms a deadline with all three acknowledgements and sets reminders', fun
         ->toBe([
             ['2026-11-23', 'Za 3 dana ističe rok: izjašnjenje na nalaz i mišljenje vještaka'],
             ['2026-11-25', 'Sutra ističe rok: izjašnjenje na nalaz i mišljenje vještaka'],
+            ['2026-11-26', 'Danas ističe rok: izjašnjenje na nalaz i mišljenje vještaka'],
         ]);
 
     $audit = AuditLog::query()->where('action', 'deadline.confirmed')->latest('id')->firstOrFail();
@@ -145,7 +146,7 @@ it('creates only the reminders the lawyer kept', function () {
     [$user, $matter] = demoOffice();
     $deadline = proposedDeadline($matter);
 
-    $this->actingAs($user)->post("/rokovi/{$deadline->id}/potvrda", confirmation(['remind_3_days' => false]));
+    $this->actingAs($user)->post("/rokovi/{$deadline->id}/potvrda", confirmation(['remind_3_days' => false, 'remind_due_day' => false]));
 
     expect($deadline->reminders()->pluck('kind')->all())->toBe([ReminderKind::DeadlineOneDay]);
 });
@@ -158,7 +159,7 @@ it('regenerates reminders when re-confirmed with a new date', function () {
     $this->actingAs($user)->post("/rokovi/{$deadline->id}/potvrda", confirmation(['start_date' => '2026-11-12', 'due_date' => '2026-11-27']));
 
     expect($deadline->reminders()->orderBy('remind_on')->pluck('remind_on')->map->toDateString()->all())
-        ->toBe(['2026-11-24', '2026-11-26'])
+        ->toBe(['2026-11-24', '2026-11-26', '2026-11-27'])
         ->and(AuditLog::query()->latest('id')->first()->description)->toEndWith('Raniji posljednji dan: 26.11.2026. → 27.11.2026.');
 });
 
@@ -248,7 +249,8 @@ it('marks the calendar with the right markers', function () {
     $this->actingAs($user)->get('/kalendar?mjesec=2026-11&dan=26')
         ->assertInertia(fn ($page) => $page
             ->where('days.22.markers', ['muted'])
-            ->where('days.25.markers', ['deadline'])
+            // The deadline and its last-day reminder.
+            ->where('days.25.markers', ['deadline', 'muted'])
             ->where('rows.0.title', 'Izjašnjenje na nalaz i mišljenje vještaka'));
 
     $this->actingAs($user)->get('/kalendar?mjesec=2026-12')

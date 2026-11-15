@@ -9,6 +9,7 @@ return [
     'confirmed' => 'Rok :date je potvrđen i upisan u rokovnik.',
     'reminder_3' => 'Za 3 dana ističe rok: :title',
     'reminder_1' => 'Sutra ističe rok: :title',
+    'reminder_0' => 'Danas ističe rok: :title',
     'reminder_detail' => 'Rok :date',
     'source_meta' => ':name od :date',
     'manual_basis' => ':days dana od početka',

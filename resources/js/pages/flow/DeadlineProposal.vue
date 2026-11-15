@@ -35,6 +35,7 @@ const props = defineProps<{
         dueDate: string;
         remind3: boolean;
         remind1: boolean;
+        remind0: boolean;
         isConfirmed: boolean;
     };
     jurisdictions: Array<{ value: string; label: string }>;
@@ -53,6 +54,7 @@ const form = useForm({
     due_ack: false,
     remind_3_days: d.remind3,
     remind_1_day: d.remind1,
+    remind_due_day: d.remind0,
 });
 
 // Rule 3: changing the start recomputes the last day and clears checks 2 and 3.
@@ -113,6 +115,10 @@ const reminderOptions = computed(() => {
         {
             key: 'remind_1_day' as const,
             label: t.remind1(formatDayMonth(addDays(due, -1))),
+        },
+        {
+            key: 'remind_due_day' as const,
+            label: t.remind0(formatDayMonth(due)),
         },
     ];
 });
@@ -246,7 +252,7 @@ function later(): void {
             </ul>
 
             <SectionLabel class="mt-3">{{ t.reminders }}</SectionLabel>
-            <div class="mt-1.5 grid grid-cols-2 gap-1.5">
+            <div class="mt-1.5 grid grid-cols-3 gap-1.5">
                 <button
                     v-for="option in reminderOptions"
                     :key="option.key"

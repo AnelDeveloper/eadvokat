@@ -29,6 +29,7 @@ use Illuminate\Support\Carbon;
  * @property bool $due_date_manually_changed
  * @property bool $remind_3_days
  * @property bool $remind_1_day
+ * @property bool $remind_due_day
  * @property DeadlineStatus $status
  * @property bool $rule_ack
  * @property bool $start_ack
@@ -48,6 +49,13 @@ class Deadline extends Model
 
     protected $guarded = [];
 
+    /** Same defaults as the database: every reminder starts switched on. */
+    protected $attributes = [
+        'remind_3_days' => true,
+        'remind_1_day' => true,
+        'remind_due_day' => true,
+    ];
+
     /**
      * @return array<string, string>
      */
@@ -61,6 +69,7 @@ class Deadline extends Model
             'due_date_manually_changed' => 'boolean',
             'remind_3_days' => 'boolean',
             'remind_1_day' => 'boolean',
+            'remind_due_day' => 'boolean',
             'rule_ack' => 'boolean',
             'start_ack' => 'boolean',
             'due_ack' => 'boolean',

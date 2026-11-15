@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, router, usePage } from '@inertiajs/vue3';
+import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import BriefingCard from '@/components/today/BriefingCard.vue';
 import QuickActions from '@/components/today/QuickActions.vue';
@@ -56,6 +56,24 @@ function toggle(row: BriefingRow): void {
                 :groups="groups"
                 @toggle="toggle"
             />
+            <div class="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1">
+                <Button
+                    href="/podsjetnici/novi"
+                    variant="subtle"
+                    size="sm"
+                    weight="medium"
+                    ><Icon
+                        name="bell"
+                        :size="17"
+                        class="text-nav-reminders"
+                    />{{ bs.today.addReminder }}</Button
+                >
+                <Link
+                    href="/podsjetnici"
+                    class="inline-flex min-h-11 items-center text-[14px] font-medium text-ink underline"
+                    >{{ bs.today.allReminders }}</Link
+                >
+            </div>
             <div
                 v-if="!hasMatters"
                 class="mt-3.5 rounded-card border border-dashed border-line-strong bg-white px-4 py-4"

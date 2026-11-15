@@ -17,6 +17,10 @@ Artisan::command('demo:prune', function (DemoSessions $sessions) {
 
 Schedule::command('demo:prune')->hourly();
 
+// Morning e-mail summary from 07:00. Repeated runs catch a late start after a
+// restart; each user still gets it only once a day.
+Schedule::command('reminders:digest')->everyFifteenMinutes()->between('07:00', '11:00')->withoutOverlapping();
+
 Artisan::command('office:trial {email : E-mail korisnika kancelarije} {days=10 : Broj dana pristupa od danas} {--unlimited : Ukloni probni rok (plaćen pristup)}', function (string $email, string $days) {
     $user = User::query()->where('email', mb_strtolower($email))->first();
 

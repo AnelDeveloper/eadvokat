@@ -28,6 +28,7 @@ final class SaveHearingNote
     public function __construct(
         private readonly ConfirmDeadline $confirmDeadline,
         private readonly SuggestCostItem $suggestCost,
+        private readonly ScheduleHearingReminders $hearingReminders,
     ) {}
 
     /**
@@ -100,6 +101,7 @@ final class SaveHearingNote
                 'confirmed_by' => $eventConfirmed ? $user->id : null,
                 'confirmed_at' => $eventConfirmed ? Clock::now() : null,
             ]);
+            $this->hearingReminders->handle($event, $user);
 
             $hint = $transcription->deadline;
             $start = CarbonImmutable::parse($hearing->starts_at->toDateString());
@@ -130,6 +132,7 @@ final class SaveHearingNote
                     'due_ack' => $input['deadline']['due_ack'],
                     'remind_3_days' => true,
                     'remind_1_day' => true,
+                    'remind_due_day' => true,
                 ]);
             }
 

@@ -44,6 +44,7 @@ final class DeadlineScreen
                 'dueDate' => $deadline->due_date->toDateString(),
                 'remind3' => $deadline->remind_3_days,
                 'remind1' => $deadline->remind_1_day,
+                'remind0' => $deadline->remind_due_day,
                 'isConfirmed' => $deadline->status === DeadlineStatus::Confirmed,
             ],
             'jurisdictions' => collect(Jurisdiction::cases())->map(fn (Jurisdiction $j) => [
