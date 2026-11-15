@@ -201,3 +201,18 @@ it('creates reminders and hearings over the API', function () {
         ->assertCreated();
     $this->withToken($token)->getJson('/api/v1/reminders')->assertOk()->assertJsonCount(4, 'reminders');
 });
+
+it('does not turn text typed by users into links or formatting in the morning e-mail', function () {
+    $mail = new DailyDigest('ponedjeljak, 16. novembar 2026.', 'Kancelarija *Hadžić*', [], [], [
+        ['time' => '09:00', 'title' => '[Klikni ovdje](https://zlo.example) **hitno** <b>x</b>', 'sub' => '# naslov'],
+    ]);
+    $html = $mail->render();
+
+    expect($html)
+        ->not->toContain('href="https://zlo.example"')
+        ->not->toContain('<strong>hitno</strong>')
+        ->not->toContain('<b>x</b>')
+        ->not->toContain('<h1>naslov')
+        ->toContain('[Klikni ovdje](https://zlo.example)')
+        ->toContain('Kancelarija *Hadžić*');
+});

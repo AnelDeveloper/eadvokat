@@ -1,4 +1,6 @@
-@php($line = fn (string $sub): string => $sub !== '' ? "  \n  ".e($sub) : '')
+{{-- Titles and notes are typed by users: HTML-escape them and neutralise Markdown (links, emphasis). --}}
+@php($md = fn (string $text): string => preg_replace('/([\\\\`*_{}\[\]()#+!|<>~-])/', '\\\\$1', e($text)))
+@php($line = fn (string $sub): string => $sub !== '' ? "  \n  ".$md($sub) : '')
 <x-mail::message>
 {{ __('verification.mail_greeting') }}
 
@@ -8,7 +10,7 @@
 ## {{ __('reminders.digest_hearings') }}
 
 @foreach ($hearings as $row)
-- **{{ $row['time'] }}** · {{ $row['title'] }}{!! $line($row['sub']) !!}
+- **{{ $row['time'] }}** · {!! $md($row['title']) !!}{!! $line($row['sub']) !!}
 @endforeach
 
 @endif
@@ -16,7 +18,7 @@
 ## {{ __('reminders.digest_deadlines') }}
 
 @foreach ($deadlines as $row)
-- **{{ $row['title'] }}**{!! $line($row['sub']) !!}
+- **{!! $md($row['title']) !!}**{!! $line($row['sub']) !!}
 @endforeach
 
 @endif
@@ -24,7 +26,7 @@
 ## {{ __('reminders.digest_reminders') }}
 
 @foreach ($reminders as $row)
-- {!! $row['time'] ? '**'.e($row['time']).'** · ' : '' !!}{{ $row['title'] }}{!! $line($row['sub']) !!}
+- {!! $row['time'] ? '**'.$md($row['time']).'** · ' : '' !!}{!! $md($row['title']) !!}{!! $line($row['sub']) !!}
 @endforeach
 
 @endif
@@ -32,7 +34,7 @@
 {{ __('reminders.digest_action') }}
 </x-mail::button>
 
-{{ $officeName }}
+{!! $md($officeName) !!}
 
 <x-mail::subcopy>
 {{ __('reminders.digest_footer') }}
